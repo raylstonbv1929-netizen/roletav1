@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roleta da Sorte - Ultimate Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Efeitos de Fundo Pro Max -->
+    <div class="grain-overlay"></div>
+    <div class="scanlines"></div>
+
+    <!-- Tela de Configuração Inicial (Option C) -->
+    <div class="setup-overlay" id="setupScreen">
+        <div class="setup-card">
+            <h1>Configurar Roleta</h1>
+            <div class="setup-controls">
+                <div class="control-group">
+                    <label>Quantidade de Números (2 a 100):</label>
+                    <div class="qty-input">
+                        <input type="number" id="slotQty" value="10" min="2" max="100">
+                        <button id="btnGenerate">GERAR CAMPOS</button>
+                    </div>
+                </div>
+
+                <div class="slots-editor-wrapper">
+                    <div class="slots-grid" id="slotsEditor">
+                        <!-- Gerado via JS -->
+                    </div>
+                </div>
+
+                <div class="setup-actions">
+                    <button class="btn-secondary" id="btnRandom">ALEATÓRIO</button>
+                    <button class="btn-primary" id="btnConfirm">INICIAR JOGO</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-container">
+
+        <!-- Barra de Força -->
+        <div class="power-meter-container">
+            <div class="power-meter-filling" id="powerMeter"></div>
+            <div class="power-label">POWER_OUTPUT_BUFFER</div>
+        </div>
+
+        <div class="wheel-outer-rim" id="rim">
+            <!-- Luzes geradas via JS -->
+            <!-- Container atualizado para a seta -->
+            <div class="marker-container" id="markerContainer">
+                <div class="marker"></div>
+                <div class="marker-shadow"></div>
+            </div>
+
+            <div class="wheel-wrapper">
+                <div class="wheel" id="wheel">
+                    <!-- Divisórias e Números gerados via JS -->
+                </div>
+                <div class="center-knob">
+                    <span class="center-star">★</span>
+                </div>
+            </div>
+            <div id="result" class="result-area">
+                <div class="result-header">VENCEDOR</div>
+                <div class="result-value" id="resultValue">00</div>
+                <div class="result-corners">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+
+        <button id="spinBtn">INICIAR GIRO</button>
+    </div>
+
+    <!-- Painel Lateral de Histórico -->
+    <div class="history-panel" id="historyPanel">
+        <div class="history-header">HISTÓRICO</div>
+        <div class="history-list" id="historyList">
+            <!-- Sorteios aparecerão aqui -->
+        </div>
+    </div>
+
+    <!-- Modal Admin Secreto -->
+    <div class="admin-modal-overlay" id="adminModal">
+        <div class="admin-modal">
+            <div class="admin-header">CONTROLE DE DESTINO</div>
+            <div class="admin-subtitle">Escolha o próximo vencedor:</div>
+            <div class="admin-options" id="adminOptions">
+                <!-- Opções geradas via JS -->
+            </div>
+            <button class="admin-close" id="btnAdminCancel">CANCELAR</button>
+        </div>
+    </div>
+
+    <script type="module" src="/script.js"></script>
+</body>
+
+</html>
